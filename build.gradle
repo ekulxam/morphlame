@@ -1,14 +1,16 @@
 plugins {
 	id 'net.fabricmc.fabric-loom' version "${loom_version}"
 	id 'maven-publish'
+    id 'com.modrinth.minotaur' version "2.+"
 }
 
 repositories {
-	// Add repositories to retrieve artifacts from in here.
-	// You should only use this when depending on other mods because
-	// Loom adds the essential maven repositories to download Minecraft and libraries from automatically.
-	// See https://docs.gradle.org/current/userguide/declaring_repositories.html
-	// for more information about repositories.
+    maven {
+        url = "https://api.modrinth.com/maven"
+        content {
+            includeGroupAndSubgroups("maven.modrinth")
+        }
+    }
 }
 
 fabricApi {
@@ -25,6 +27,8 @@ dependencies {
 
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+    include(implementation("maven.modrinth:registrar:${project.registrar_version}"))
 }
 
 processResources {
@@ -74,4 +78,19 @@ publishing {
 		// The repositories here will be used for publishing your artifact, not for
 		// retrieving dependencies.
 	}
+}
+
+modrinth {
+    token = providers.environmentVariable("MODRINTH_TOKEN")
+    projectId = project.base.archivesName
+    version = project.version
+    uploadFile.set(project.jar)
+    additionalFiles.add(project.sourcesJar)
+    gameVersions.addAll("${project.compatibleVersions}".split(", ").toList())
+    loaders.addAll("${project.compatibleLoaders}".split(", ").toList())
+    changelog = rootProject.file("changelog.md").text
+    syncBodyFrom = "<!--DO NOT EDIT MANUALLY: synced from gh readme-->\n" + rootProject.file("README.md").text
+    dependencies {
+        embedded.version "registrar", "${project.registrar_version}"
+    }
 }
