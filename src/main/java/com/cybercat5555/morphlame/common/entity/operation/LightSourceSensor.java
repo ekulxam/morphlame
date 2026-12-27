@@ -17,7 +17,7 @@ import java.util.stream.Collectors;
 
 public class LightSourceSensor extends Sensor<Mob> {
     private static final int CACHE_TIMEOUT = 200;
-    private static final int BATCH_SIZE = 1000;
+    private static final int BATCH_SIZE = 10000;
     private static final int RATE = 40;
     private final Long2LongMap batchCache = new Long2LongOpenHashMap();
     private int triedCount;
@@ -47,6 +47,9 @@ public class LightSourceSensor extends Sensor<Mob> {
         Set<BlockPos> positions = BlockPos.betweenClosedStream(body.getBoundingBox().inflate(20))
                 .filter(cacheTest)
                 .filter(pos -> level.getBlockState(pos).getLightEmission() >= LightEngine.MAX_LEVEL)
+                .collect(Collectors.toSet())
+                .stream()
+                .map(BlockPos::immutable)
                 .collect(Collectors.toSet());
         Path path = body.getNavigation().createPath(positions, 32);
         if (path != null && path.canReach()) {

@@ -13,6 +13,7 @@ import net.minecraft.world.entity.ai.behavior.*;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.schedule.Activity;
+import net.minecraft.world.level.lighting.LightEngine;
 
 import java.util.List;
 import java.util.Optional;
@@ -50,9 +51,12 @@ public class DevilmothAi {
     private static Optional<PositionTracker> getTargetPosition(final LivingEntity allay) {
         Brain<?> brain = allay.getBrain();
         Optional<BlockPos> lightPos = brain.getMemory(DevilmothEntity.LIGHT);
-        //noinspection OptionalIsPresent
         if (lightPos.isPresent()) {
-            return Optional.of(new BlockPosTracker(lightPos.get()));
+            BlockPos blockPos = lightPos.get();
+            if (allay.level().getBlockState(blockPos).getLightEmission() >= LightEngine.MAX_LEVEL) {
+                return Optional.of(new BlockPosTracker(lightPos.get()));
+            }
+            brain.eraseMemory(DevilmothEntity.LIGHT);
         }
         return brain.getMemory(MemoryModuleType.NEAREST_VISIBLE_ATTACKABLE_PLAYER).map(player -> new EntityTracker(player, true));
     }
