@@ -19,6 +19,9 @@
 		"main": [
           "com.cybercat5555.morphlame.common.Morphlame"
 		],
+        "client": [
+          "com.cybercat5555.morphlame.client.MorphlameClient"
+        ],
 		"fabric-datagen": [
           "com.cybercat5555.morphlame.client.datagen.MorphlameDataGenerator"
 		]

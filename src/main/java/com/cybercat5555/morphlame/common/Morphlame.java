@@ -1,6 +1,8 @@
 package com.cybercat5555.morphlame.common;
 
 import com.cybercat5555.morphlame.common.init.MorphlameBlocks;
+import com.cybercat5555.morphlame.common.init.MorphlameEntityTypes;
+import com.cybercat5555.morphlame.common.init.MorphlameItems;
 import net.fabricmc.api.ModInitializer;
 
 import net.minecraft.resources.Identifier;
@@ -19,6 +21,7 @@ public class Morphlame implements ModInitializer {
 	@Override
 	public void onInitialize() {
         MorphlameBlocks.init();
+        MorphlameEntityTypes.init();
 	}
 
 	public static Identifier id(String path) {
