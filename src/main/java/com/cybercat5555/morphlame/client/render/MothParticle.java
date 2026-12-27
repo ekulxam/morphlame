@@ -7,13 +7,28 @@ import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
 import net.minecraft.client.particle.SimpleAnimatedParticle;
 import net.minecraft.client.particle.SpriteSet;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.SimpleParticleType;
+import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.LightLayer;
 import org.joml.Vector3d;
 
 public class MothParticle extends SimpleAnimatedParticle {
+    public static final LightCoordsUtil.BrightnessGetter LARGER = (level, pos) -> {
+        int light = Math.max(level.getBrightness(LightLayer.SKY, pos), level.getBrightness(LightLayer.BLOCK, pos));
+        return LightCoordsUtil.pack(light, light);
+    };
+
     public MothParticle(ClientLevel level, double x, double y, double z, SpriteSet sprites, float gravity) {
         super(level, x, y, z, sprites, gravity);
+    }
+
+    @Override
+    public int getLightCoords(float a) {
+        BlockPos pos = BlockPos.containing(this.x, this.y, this.z);
+        //noinspection deprecation
+        return this.level.hasChunkAt(pos) ? LightCoordsUtil.getLightCoords(LARGER, this.level, this.level.getBlockState(pos), pos) : super.getLightCoords(a);
     }
 
     @SuppressWarnings("ClassCanBeRecord")
@@ -49,6 +64,7 @@ public class MothParticle extends SimpleAnimatedParticle {
             mothParticle.scale(0.7F);
             mothParticle.speedUpWhenYMotionIsBlocked = true;
             mothParticle.friction = 0.93F;
+            mothParticle.lifetime = (int) (mothParticle.lifetime * 1.5);
             return mothParticle;
         }
     }
