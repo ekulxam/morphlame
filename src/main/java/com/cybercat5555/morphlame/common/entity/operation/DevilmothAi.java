@@ -10,6 +10,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.ActivityData;
 import net.minecraft.world.entity.ai.Brain;
 import net.minecraft.world.entity.ai.behavior.*;
+import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.schedule.Activity;
 
@@ -49,19 +50,11 @@ public class DevilmothAi {
     private static Optional<PositionTracker> getTargetPosition(final LivingEntity allay) {
         Brain<?> brain = allay.getBrain();
         Optional<BlockPos> lightPos = brain.getMemory(DevilmothEntity.LIGHT);
+        //noinspection OptionalIsPresent
         if (lightPos.isPresent()) {
             return Optional.of(new BlockPosTracker(lightPos.get()));
         }
-
-        if (!(allay.level() instanceof ServerLevel serverLevel)) {
-            return Optional.empty();
-        }
-
-        Player player = serverLevel.getNearestPlayer(allay.getX(), allay.getY(), allay.getZ(), 64, true);
-        if (player != null) {
-            return Optional.of(new EntityTracker(player, true));
-        }
-        return Optional.empty();
+        return brain.getMemory(MemoryModuleType.NEAREST_VISIBLE_ATTACKABLE_PLAYER).map(player -> new EntityTracker(player, true));
     }
 
     public static void updateActivity(final DevilmothEntity body) {

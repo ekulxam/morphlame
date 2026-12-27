@@ -2,6 +2,7 @@ package com.cybercat5555.morphlame.common.entity;
 
 import com.cybercat5555.morphlame.common.Morphlame;
 import com.cybercat5555.morphlame.common.entity.operation.DevilmothAi;
+import com.cybercat5555.morphlame.common.entity.operation.LightSourceSensor;
 import com.cybercat5555.morphlame.common.init.MorphlameParticleTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
@@ -14,17 +15,16 @@ import net.minecraft.util.profiling.Profiler;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.Brain;
 import net.minecraft.world.entity.ai.control.FlyingMoveControl;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.ai.sensing.SensorType;
-import net.minecraft.world.entity.animal.allay.AllayAi;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LightLayer;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.lighting.LightEngine;
 import net.minecraft.world.phys.Vec3;
 
@@ -38,10 +38,16 @@ public class DevilmothEntity extends Monster {
             new MemoryModuleType<>(Optional.of(BlockPos.CODEC))
     );
 
+    public static final SensorType<LightSourceSensor> LIGHT_SOURCE = Registry.register(
+            BuiltInRegistries.SENSOR_TYPE,
+            Morphlame.id("light_source"),
+            new SensorType<>(LightSourceSensor::new)
+    );
+
     @SuppressWarnings("deprecation")
     private static final Brain.Provider<DevilmothEntity> BRAIN_PROVIDER = Brain.provider(
-            List.of(MemoryModuleType.ATTACK_TARGET, LIGHT),
-            List.of(SensorType.NEAREST_LIVING_ENTITIES, SensorType.NEAREST_PLAYERS, SensorType.HURT_BY, SensorType.NEAREST_ITEMS),
+            List.of(MemoryModuleType.ATTACK_TARGET, LIGHT, MemoryModuleType.NEAREST_VISIBLE_ATTACKABLE_PLAYER),
+            List.of(SensorType.NEAREST_PLAYERS, LIGHT_SOURCE),
             _ -> DevilmothAi.getActivities()
     );
 
@@ -137,5 +143,13 @@ public class DevilmothEntity extends Monster {
         DevilmothAi.updateActivity(this);
         profiler.pop();
         super.customServerAiStep(level);
+    }
+
+    @Override
+    protected void playStepSound(final BlockPos pos, final BlockState blockState) {
+    }
+
+    @Override
+    protected void checkFallDamage(final boolean onGround, final BlockState onState, final BlockPos pos) {
     }
 }
