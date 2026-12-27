@@ -6,6 +6,7 @@ import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRe
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import survivalblock.atmosphere.registrar.delayed.DelayedEntityTypeRegistrant;
 
 public final class MorphlameEntityTypes {
@@ -27,6 +28,7 @@ public final class MorphlameEntityTypes {
         FabricDefaultAttributeRegistry.register(
                 DEVILMOTH,
                 DevilmothEntity.createMonsterAttributes()
+                        .add(Attributes.FLYING_SPEED, 0.15F)
         );
     }
 
