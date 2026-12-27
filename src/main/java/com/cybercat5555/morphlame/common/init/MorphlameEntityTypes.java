@@ -2,6 +2,7 @@ package com.cybercat5555.morphlame.common.init;
 
 import com.cybercat5555.morphlame.common.Morphlame;
 import com.cybercat5555.morphlame.common.entity.DevilmothEntity;
+import com.google.common.reflect.Reflection;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
@@ -30,6 +31,7 @@ public final class MorphlameEntityTypes {
                 DevilmothEntity.createMonsterAttributes()
                         .add(Attributes.FLYING_SPEED, 0.15F)
         );
+        Reflection.initialize(DevilmothEntity.class); // ensure
     }
 
     public static final class Ids {

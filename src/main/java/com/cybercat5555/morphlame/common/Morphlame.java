@@ -3,6 +3,7 @@ package com.cybercat5555.morphlame.common;
 import com.cybercat5555.morphlame.common.init.MorphlameBlocks;
 import com.cybercat5555.morphlame.common.init.MorphlameEntityTypes;
 import com.cybercat5555.morphlame.common.init.MorphlameItems;
+import com.cybercat5555.morphlame.common.init.MorphlameParticleTypes;
 import net.fabricmc.api.ModInitializer;
 
 import net.minecraft.resources.Identifier;
@@ -22,6 +23,7 @@ public class Morphlame implements ModInitializer {
 	public void onInitialize() {
         MorphlameBlocks.init();
         MorphlameEntityTypes.init();
+        MorphlameParticleTypes.init();
 	}
 
 	public static Identifier id(String path) {

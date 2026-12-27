@@ -1,15 +1,45 @@
 package com.cybercat5555.morphlame.common.entity;
 
+import com.cybercat5555.morphlame.common.Morphlame;
+import com.cybercat5555.morphlame.common.entity.operation.DevilmothAi;
+import com.cybercat5555.morphlame.common.init.MorphlameParticleTypes;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Registry;
 import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.core.particles.SimpleParticleType;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.util.Util;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ai.Brain;
 import net.minecraft.world.entity.ai.control.FlyingMoveControl;
+import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
+import net.minecraft.world.entity.ai.sensing.SensorType;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LightLayer;
+import net.minecraft.world.level.lighting.LightEngine;
 import net.minecraft.world.phys.Vec3;
 
+import java.util.List;
+import java.util.Optional;
+
 public class DevilmothEntity extends Monster {
+    public static final MemoryModuleType<BlockPos> LIGHT = Registry.register(
+            BuiltInRegistries.MEMORY_MODULE_TYPE,
+            Morphlame.id("light"),
+            new MemoryModuleType<>(Optional.of(BlockPos.CODEC))
+    );
+
+    @SuppressWarnings("deprecation")
+    private static final Brain.Provider<DevilmothEntity> BRAIN_PROVIDER = Brain.provider(
+            List.of(MemoryModuleType.ATTACK_TARGET, LIGHT),
+            List.of(SensorType.NEAREST_LIVING_ENTITIES, SensorType.NEAREST_PLAYERS, SensorType.HURT_BY, SensorType.NEAREST_ITEMS),
+            _ -> DevilmothAi.getActivities()
+    );
+
     public DevilmothEntity(EntityType<? extends Monster> type, Level level) {
         super(type, level);
         this.moveControl = new FlyingMoveControl<>(this, 40, false);
@@ -20,19 +50,43 @@ public class DevilmothEntity extends Monster {
         super.tick();
         Level world = this.level();
         if (world.isClientSide()) {
-            int color = this.hurtTime > 0 || this.deathTime > 0 ? 0xFF780C08 : 0xFF363232;
-            Vec3 origin = this.getEyePosition();
-            double widthFactor = this.getBbWidth() / 2;
-            double heightFactor = this.getBbHeight() / 2;
-            for (int i = 0; i < random.nextIntBetweenInclusive(4, 10); i++) {
+            this.introduceParticles(world);
+        } else {
+            if (this.hasEffect(MobEffects.FIRE_RESISTANCE)) {
+                this.removeEffect(MobEffects.FIRE_RESISTANCE);
+            }
+            if (world.getLightEngine().getLayerListener(LightLayer.BLOCK).getLightValue(this.blockPosition()) >= LightEngine.MAX_LEVEL - 1) {
+                this.igniteForSeconds(2);
+            }
+        }
+    }
+
+    protected void introduceParticles(Level world) {
+        Vec3 origin = this.getEyePosition();
+        double widthFactor = this.getBbWidth() / 2;
+        double heightFactor = this.getBbHeight() / 2;
+        List<SimpleParticleType> set = this.isOnFire() ? MorphlameParticleTypes.BURNING_MOTH : MorphlameParticleTypes.MOTH;
+        for (int i = 0; i < this.random.nextIntBetweenInclusive(4, 10); i++) {
+            world.addParticle(
+                    Util.getRandom(set, this.random),
+                    origin.x + this.random.nextGaussian() * widthFactor,
+                    origin.y + this.random.nextGaussian() * heightFactor,
+                    origin.z + this.random.nextGaussian() * widthFactor,
+                    this.random.nextGaussian() * widthFactor,
+                    this.random.nextGaussian() * heightFactor,
+                    this.random.nextGaussian() * widthFactor
+            );
+        }
+        if (this.hurtTime > 0 || this.deathTime > 0) {
+            for (int i = 0; i < this.random.nextIntBetweenInclusive(1, 3); i++) {
                 world.addParticle(
-                        new DustParticleOptions(color, random.nextFloat() * 2 + 0.1F),
-                        origin.x + random.nextGaussian() * widthFactor,
-                        origin.y + random.nextGaussian() * heightFactor,
-                        origin.z + random.nextGaussian() * widthFactor,
-                        random.nextGaussian(),
-                        random.nextGaussian(),
-                        random.nextGaussian()
+                        new DustParticleOptions(0xFF363232, this.random.nextFloat() + 0.5F),
+                        origin.x + this.random.nextGaussian() * widthFactor,
+                        origin.y + this.random.nextGaussian() * heightFactor,
+                        origin.z + this.random.nextGaussian() * widthFactor,
+                        this.random.nextGaussian() * widthFactor,
+                        this.random.nextGaussian() * heightFactor,
+                        this.random.nextGaussian() * widthFactor
                 );
             }
         }
@@ -50,5 +104,10 @@ public class DevilmothEntity extends Monster {
         flyingPathNavigation.setCanFloat(true);
         flyingPathNavigation.setRequiredPathLength(48.0F);
         return flyingPathNavigation;
+    }
+
+    @Override
+    protected Brain<DevilmothEntity> makeBrain(final Brain.Packed packedBrain) {
+        return BRAIN_PROVIDER.makeBrain(this, packedBrain);
     }
 }
