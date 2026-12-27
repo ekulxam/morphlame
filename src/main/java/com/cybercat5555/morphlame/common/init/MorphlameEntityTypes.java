@@ -18,8 +18,8 @@ public final class MorphlameEntityTypes {
     public static final EntityType<DevilmothEntity> DEVILMOTH = REGISTRANT.register(
             Ids.DEVILMOTH,
             EntityType.Builder.of(DevilmothEntity::new, MobCategory.MISC)
-                    .sized(1, 1)
-                    .eyeHeight(0.5F)
+                    .sized(0.8F, 0.8F)
+                    .eyeHeight(0.4F)
     );
 
     public static void init() {
