@@ -8,15 +8,20 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Util;
+import net.minecraft.util.profiling.Profiler;
+import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.Brain;
 import net.minecraft.world.entity.ai.control.FlyingMoveControl;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.ai.sensing.SensorType;
+import net.minecraft.world.entity.animal.allay.AllayAi;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LightLayer;
@@ -66,12 +71,12 @@ public class DevilmothEntity extends Monster {
         double widthFactor = this.getBbWidth() / 2;
         double heightFactor = this.getBbHeight() / 2;
         List<SimpleParticleType> set = this.isOnFire() ? MorphlameParticleTypes.BURNING_MOTH : MorphlameParticleTypes.MOTH;
-        for (int i = 0; i < this.random.nextIntBetweenInclusive(4, 10); i++) {
+        for (int i = 0; i < this.random.nextIntBetweenInclusive(2, 6); i++) {
             world.addParticle(
                     Util.getRandom(set, this.random),
-                    origin.x + this.random.nextGaussian() * widthFactor,
-                    origin.y + this.random.nextGaussian() * heightFactor,
-                    origin.z + this.random.nextGaussian() * widthFactor,
+                    origin.x + this.random.nextGaussian() * widthFactor * 0.6,
+                    origin.y + this.random.nextGaussian() * heightFactor * 0.6,
+                    origin.z + this.random.nextGaussian() * widthFactor * 0.6,
                     this.random.nextGaussian() * widthFactor,
                     this.random.nextGaussian() * heightFactor,
                     this.random.nextGaussian() * widthFactor
@@ -107,7 +112,30 @@ public class DevilmothEntity extends Monster {
     }
 
     @Override
+    public boolean displayFireAnimation() {
+        return false;
+    }
+
+    @Override
     protected Brain<DevilmothEntity> makeBrain(final Brain.Packed packedBrain) {
         return BRAIN_PROVIDER.makeBrain(this, packedBrain);
+    }
+
+    @Override
+    public Brain<DevilmothEntity> getBrain() {
+        //noinspection unchecked
+        return (Brain<DevilmothEntity>) super.getBrain();
+    }
+
+    @Override
+    protected void customServerAiStep(final ServerLevel level) {
+        ProfilerFiller profiler = Profiler.get();
+        profiler.push("devilmothBrain");
+        this.getBrain().tick(level, this);
+        profiler.pop();
+        profiler.push("devilmothActivityUpdate");
+        DevilmothAi.updateActivity(this);
+        profiler.pop();
+        super.customServerAiStep(level);
     }
 }

@@ -17,7 +17,6 @@ import java.util.List;
 import java.util.Optional;
 
 public class DevilmothAi {
-
     public static List<ActivityData<DevilmothEntity>> getActivities() {
         return List.of(initCoreActivity(), initIdleActivity());
     }
@@ -63,5 +62,9 @@ public class DevilmothAi {
             return Optional.of(new EntityTracker(player, true));
         }
         return Optional.empty();
+    }
+
+    public static void updateActivity(final DevilmothEntity body) {
+        body.getBrain().setActiveActivityToFirstValid(ImmutableList.of(Activity.IDLE));
     }
 }

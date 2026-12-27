@@ -3,13 +3,13 @@ package com.cybercat5555.morphlame.client.render;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.particle.EndRodParticle;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
 import net.minecraft.client.particle.SimpleAnimatedParticle;
 import net.minecraft.client.particle.SpriteSet;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.util.RandomSource;
+import org.joml.Vector3d;
 
 public class MothParticle extends SimpleAnimatedParticle {
     public MothParticle(ClientLevel level, double x, double y, double z, SpriteSet sprites, float gravity) {
@@ -37,11 +37,18 @@ public class MothParticle extends SimpleAnimatedParticle {
                 final RandomSource random
         ) {
             MothParticle mothParticle = new MothParticle(level, x, y, z, this.sprites, 0.0F);
-            mothParticle.setParticleSpeed(
+            Vector3d vec3d = new Vector3d(
                     xAux + (random.nextFloat() * 2.0F - 1.0F) * 0.4F,
                     yAux + (random.nextFloat() * 2.0F - 1.0F) * 0.4F,
                     zAux + (random.nextFloat() * 2.0F - 1.0F) * 0.4F
             );
+            double speed = (random.nextFloat() + random.nextFloat() + 1.0F) * 0.15F;
+            double dd = vec3d.length();
+            vec3d.mul(speed * 0.4F / dd).add(0, 0.1F, 0).mul(0.2F);
+            mothParticle.setParticleSpeed(vec3d.x, vec3d.y, vec3d.z);
+            mothParticle.scale(0.7F);
+            mothParticle.speedUpWhenYMotionIsBlocked = true;
+            mothParticle.friction = 0.93F;
             return mothParticle;
         }
     }
