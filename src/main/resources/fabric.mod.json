@@ -1,0 +1,35 @@
+{
+	"schemaVersion": 1,
+	"id": "morphlame",
+	"version": "${version}",
+	"name": "Morphlame",
+	"description": "",
+	"authors": [
+		"cybercat5555",
+        "Survivalblock"
+	],
+	"contact": {
+		"homepage": "https://modrinth.com/mod/morphlame",
+		"sources": "https://github.com/ekulxam/morphlame",
+        "issues": "https://github.com/ekulxam/morphlame/issues"
+	},
+	"icon": "assets/morphlame/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+          "com.cybercat5555.morphlame.common.Morphlame"
+		],
+		"fabric-datagen": [
+          "com.cybercat5555.morphlame.client.datagen.MorphlameDataGenerator"
+		]
+	},
+	"mixins": [
+		"morphlame.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4.1",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
