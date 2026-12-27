@@ -1,5 +1,6 @@
 package com.cybercat5555.morphlame.common;
 
+import com.cybercat5555.morphlame.common.init.MorphlameBlocks;
 import net.fabricmc.api.ModInitializer;
 
 import net.minecraft.resources.Identifier;
@@ -17,9 +18,7 @@ public class Morphlame implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
-		// This code runs as soon as Minecraft is in a mod-load-ready state.
-		// However, some things (like resources) may still be uninitialized.
-		// Proceed with mild caution.
+        MorphlameBlocks.init();
 	}
 
 	public static Identifier id(String path) {
