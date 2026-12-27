@@ -16,9 +16,9 @@ import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
 public class LightSourceSensor extends Sensor<Mob> {
-    private static final int CACHE_TIMEOUT = 40;
-    private static final int BATCH_SIZE = 10;
-    private static final int RATE = 20;
+    private static final int CACHE_TIMEOUT = 200;
+    private static final int BATCH_SIZE = 1000;
+    private static final int RATE = 40;
     private final Long2LongMap batchCache = new Long2LongOpenHashMap();
     private int triedCount;
     private long lastUpdate;

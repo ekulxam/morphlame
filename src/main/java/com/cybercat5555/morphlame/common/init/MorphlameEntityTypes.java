@@ -29,6 +29,7 @@ public final class MorphlameEntityTypes {
         FabricDefaultAttributeRegistry.register(
                 DEVILMOTH,
                 DevilmothEntity.createMonsterAttributes()
+                        .add(Attributes.MOVEMENT_SPEED, 0.1F)
                         .add(Attributes.FLYING_SPEED, 0.15F)
         );
         Reflection.initialize(DevilmothEntity.class); // ensure

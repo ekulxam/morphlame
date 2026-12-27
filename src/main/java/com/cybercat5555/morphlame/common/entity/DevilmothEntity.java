@@ -23,6 +23,7 @@ import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.ai.sensing.SensorType;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.lighting.LightEngine;
@@ -115,6 +116,11 @@ public class DevilmothEntity extends Monster {
         flyingPathNavigation.setCanFloat(true);
         flyingPathNavigation.setRequiredPathLength(48.0F);
         return flyingPathNavigation;
+    }
+
+    @Override
+    public float getWalkTargetValue(BlockPos pos, LevelReader levelReader) {
+        return 0.0F;
     }
 
     @Override
