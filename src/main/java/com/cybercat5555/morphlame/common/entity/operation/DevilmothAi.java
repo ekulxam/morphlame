@@ -4,14 +4,12 @@ import com.cybercat5555.morphlame.common.entity.DevilmothEntity;
 import com.google.common.collect.ImmutableList;
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.core.BlockPos;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.ActivityData;
 import net.minecraft.world.entity.ai.Brain;
 import net.minecraft.world.entity.ai.behavior.*;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.schedule.Activity;
 import net.minecraft.world.level.lighting.LightEngine;
 
@@ -41,7 +39,7 @@ public class DevilmothAi {
                 Activity.IDLE,
                 0,
                 ImmutableList.of(
-                        StayCloseToTarget.create(DevilmothAi::getTargetPosition, _ -> true, 1, 7, 2.25F),
+                        StayCloseToTarget.create(DevilmothAi::getTargetPosition, _ -> true, 1, 4, 2.25F),
                         SetEntityLookTargetSometimes.create(6.0F, UniformInt.of(30, 60)),
                         new RunOne<>(ImmutableList.of(Pair.of(RandomStroll.fly(1.0F), 2), Pair.of(SetWalkTargetFromLookTarget.create(1.0F, 3), 2)))
                 )
