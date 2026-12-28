@@ -3,6 +3,7 @@ package com.cybercat5555.morphlame.common.entity;
 import com.cybercat5555.morphlame.common.Morphlame;
 import com.cybercat5555.morphlame.common.entity.operation.DevilmothAi;
 import com.cybercat5555.morphlame.common.entity.operation.LightSourceSensor;
+import com.cybercat5555.morphlame.common.init.MorphlameAttachments;
 import com.cybercat5555.morphlame.common.init.MorphlameItems;
 import com.cybercat5555.morphlame.common.init.MorphlameParticleTypes;
 import net.minecraft.core.BlockPos;
@@ -77,7 +78,7 @@ public class DevilmothEntity extends Monster {
                 if (target.isPresent()) {
                     Player player = target.get();
                     if (!this.shouldPacify(player)) {
-                        // buildup steal
+                        MorphlameAttachments.buildupSteal(player);
                     }
                 }
             }
@@ -115,6 +116,7 @@ public class DevilmothEntity extends Monster {
         }
     }
 
+    @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     public boolean shouldPacify(Player player) {
         return player.getMainHandItem().is(MorphlameItems.DEVILMOTH_PACIFIERS)
                 || player.getOffhandItem().is(MorphlameItems.DEVILMOTH_PACIFIERS);
@@ -176,6 +178,6 @@ public class DevilmothEntity extends Monster {
     }
 
     public boolean isNeutral() {
-        return this.isOnFire();
+        return this.isOnFire() || this.getBrain().getMemory(LIGHT).isPresent();
     }
 }

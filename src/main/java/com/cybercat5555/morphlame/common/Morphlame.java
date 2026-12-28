@@ -3,7 +3,6 @@ package com.cybercat5555.morphlame.common;
 import com.cybercat5555.morphlame.common.init.MorphlameAttachments;
 import com.cybercat5555.morphlame.common.init.MorphlameBlocks;
 import com.cybercat5555.morphlame.common.init.MorphlameEntityTypes;
-import com.cybercat5555.morphlame.common.init.MorphlameItems;
 import com.cybercat5555.morphlame.common.init.MorphlameParticleTypes;
 import net.fabricmc.api.ModInitializer;
 
