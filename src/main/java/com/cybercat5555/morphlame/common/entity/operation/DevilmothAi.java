@@ -56,6 +56,9 @@ public class DevilmothAi {
             }
             brain.eraseMemory(DevilmothEntity.LIGHT);
         }
+        if (allay instanceof DevilmothEntity devilmoth && devilmoth.isNeutral()) {
+            return Optional.empty();
+        }
         return brain.getMemory(MemoryModuleType.NEAREST_VISIBLE_ATTACKABLE_PLAYER).map(player -> new EntityTracker(player, true));
     }
 

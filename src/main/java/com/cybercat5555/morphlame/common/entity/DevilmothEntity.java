@@ -3,6 +3,7 @@ package com.cybercat5555.morphlame.common.entity;
 import com.cybercat5555.morphlame.common.Morphlame;
 import com.cybercat5555.morphlame.common.entity.operation.DevilmothAi;
 import com.cybercat5555.morphlame.common.entity.operation.LightSourceSensor;
+import com.cybercat5555.morphlame.common.init.MorphlameItems;
 import com.cybercat5555.morphlame.common.init.MorphlameParticleTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
@@ -22,6 +23,7 @@ import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.ai.sensing.SensorType;
 import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.LightLayer;
@@ -70,6 +72,15 @@ public class DevilmothEntity extends Monster {
             if (world.getLightEngine().getLayerListener(LightLayer.BLOCK).getLightValue(this.blockPosition()) >= LightEngine.MAX_LEVEL - 1) {
                 this.igniteForSeconds(2);
             }
+            if (!this.isNeutral()) {
+                Optional<Player> target = this.getBrain().getMemory(MemoryModuleType.NEAREST_VISIBLE_ATTACKABLE_PLAYER);
+                if (target.isPresent()) {
+                    Player player = target.get();
+                    if (!this.shouldPacify(player)) {
+                        // buildup steal
+                    }
+                }
+            }
         }
     }
 
@@ -102,6 +113,11 @@ public class DevilmothEntity extends Monster {
                 );
             }
         }
+    }
+
+    public boolean shouldPacify(Player player) {
+        return player.getMainHandItem().is(MorphlameItems.DEVILMOTH_PACIFIERS)
+                || player.getOffhandItem().is(MorphlameItems.DEVILMOTH_PACIFIERS);
     }
 
     @Override
@@ -157,5 +173,9 @@ public class DevilmothEntity extends Monster {
 
     @Override
     protected void checkFallDamage(final boolean onGround, final BlockState onState, final BlockPos pos) {
+    }
+
+    public boolean isNeutral() {
+        return this.isOnFire();
     }
 }
