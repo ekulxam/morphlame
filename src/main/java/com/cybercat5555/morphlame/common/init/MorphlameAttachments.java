@@ -12,7 +12,7 @@ import survivalblock.atmosphere.registrar.special.AttachmentTypeRegistrant;
 
 public final class MorphlameAttachments {
     public static final int SWARM_TICKS_PER_LEVEL = 40;
-    public static final int MAX_SWARM_LEVELS = 3;
+    public static final int MAX_SWARM_LEVELS = 4;
     public static final int MAX_SWARM_TICKS = SWARM_TICKS_PER_LEVEL * MAX_SWARM_LEVELS;
 
     private MorphlameAttachments() {
