@@ -1,5 +1,6 @@
 package com.cybercat5555.morphlame.common;
 
+import com.cybercat5555.morphlame.common.init.MorphlameAttachments;
 import com.cybercat5555.morphlame.common.init.MorphlameBlocks;
 import com.cybercat5555.morphlame.common.init.MorphlameEntityTypes;
 import com.cybercat5555.morphlame.common.init.MorphlameItems;
@@ -24,6 +25,7 @@ public class Morphlame implements ModInitializer {
         MorphlameBlocks.init();
         MorphlameEntityTypes.init();
         MorphlameParticleTypes.init();
+        MorphlameAttachments.init();
 	}
 
 	public static Identifier id(String path) {
