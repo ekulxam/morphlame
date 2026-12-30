@@ -4,6 +4,7 @@ import com.cybercat5555.morphlame.common.Morphlame;
 import com.cybercat5555.morphlame.common.entity.operation.DevilmothAi;
 import com.cybercat5555.morphlame.common.entity.operation.LightSourceSensor;
 import com.cybercat5555.morphlame.common.init.MorphlameAttachments;
+import com.cybercat5555.morphlame.common.init.MorphlameDamageTypes;
 import com.cybercat5555.morphlame.common.init.MorphlameItems;
 import com.cybercat5555.morphlame.common.init.MorphlameParticleTypes;
 import net.minecraft.core.BlockPos;
@@ -15,9 +16,12 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Util;
 import net.minecraft.util.profiling.Profiler;
 import net.minecraft.util.profiling.ProfilerFiller;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.Brain;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.FlyingMoveControl;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
@@ -64,21 +68,29 @@ public class DevilmothEntity extends Monster {
     public void tick() {
         super.tick();
         Level world = this.level();
-        if (world.isClientSide()) {
+        if (!(world instanceof ServerLevel serverWorld)) {
             this.introduceParticles(world);
         } else {
             if (this.hasEffect(MobEffects.FIRE_RESISTANCE)) {
                 this.removeEffect(MobEffects.FIRE_RESISTANCE);
             }
-            if (world.getLightEngine().getLayerListener(LightLayer.BLOCK).getLightValue(this.blockPosition()) >= LightEngine.MAX_LEVEL - 1) {
+            if (serverWorld.getLightEngine().getLayerListener(LightLayer.BLOCK).getLightValue(this.blockPosition()) >= LightEngine.MAX_LEVEL - 3) {
                 this.igniteForSeconds(2);
             }
             if (!this.isNeutral()) {
                 Optional<Player> target = this.getBrain().getMemory(MemoryModuleType.NEAREST_VISIBLE_ATTACKABLE_PLAYER);
                 if (target.isPresent()) {
                     Player player = target.get();
-                    if (!this.shouldPacify(player)) {
+                    double squaredDistance = player.getEyePosition().distanceToSqr(this.getEyePosition());
+                    if (squaredDistance < 9 && !this.shouldPacify(player)) {
                         MorphlameAttachments.buildupSteal(player);
+                        if (squaredDistance < 5 && MorphlameAttachments.getSwarmLevel(player) == MorphlameAttachments.MAX_SWARM_LEVELS) {
+                            player.hurtServer(
+                                    serverWorld,
+                                    new DamageSource(serverWorld.registryAccess().getOrThrow(MorphlameDamageTypes.DEVILMOTH_STING), this),
+                                    (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE)
+                            );
+                        }
                     }
                 }
             }

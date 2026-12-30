@@ -31,6 +31,7 @@ public final class MorphlameEntityTypes {
                 DevilmothEntity.createMonsterAttributes()
                         .add(Attributes.MOVEMENT_SPEED, 0.1F)
                         .add(Attributes.FLYING_SPEED, 0.15F)
+                        .add(Attributes.ATTACK_DAMAGE, 0.05F)
         );
         Reflection.initialize(DevilmothEntity.class); // ensure
     }

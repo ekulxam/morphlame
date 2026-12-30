@@ -1,0 +1,9 @@
+{
+  "block.morphlame.odd_statue": "Odd Statue",
+  "death.attack.morphlame.devilmoth_sting": "%1$s was swarmed to death",
+  "death.attack.morphlame.devilmoth_sting.item": "%1$s was swarmed to death by %2$s using %3$s",
+  "death.attack.morphlame.devilmoth_sting.player": "%1$s was swarmed to death by %2$s",
+  "entity.morphlame.devilmoth": "Devilmoth",
+  "tag.block.morphlame.permanent_devilmoth_attractors": "Permanent Devilmoth Attractors",
+  "tag.item.morphlame.devilmoth_pacifiers": "Devilmoth Pacifiers"
+}

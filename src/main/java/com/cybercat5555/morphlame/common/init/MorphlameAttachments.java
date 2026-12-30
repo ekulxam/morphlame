@@ -70,4 +70,8 @@ public final class MorphlameAttachments {
     public static int getSwarmLevel(Player player) {
         return Math.clamp(Math.floorDiv(player.getAttachedOrElse(SWARM_TICKS, 0), MAX_SWARM_LEVELS), 0, MAX_SWARM_LEVELS);
     }
+
+    public static float getSwarmOverlayAlpha(Player player) {
+        return Math.clamp((float) player.getAttachedOrElse(SWARM_TICKS, 0) / (SWARM_TICKS_PER_LEVEL * (MAX_SWARM_LEVELS - 1)), 0F, 1F);
+    }
 }

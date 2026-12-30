@@ -16,7 +16,7 @@ import org.joml.Vector3d;
 
 public class MothParticle extends SimpleAnimatedParticle {
     public static final LightCoordsUtil.BrightnessGetter LARGER = (level, pos) -> {
-        int light = Math.max(level.getBrightness(LightLayer.SKY, pos), level.getBrightness(LightLayer.BLOCK, pos));
+        int light = Math.max(2, Math.max(level.getBrightness(LightLayer.SKY, pos), level.getBrightness(LightLayer.BLOCK, pos)));
         return LightCoordsUtil.pack(light, light);
     };
 
@@ -64,7 +64,7 @@ public class MothParticle extends SimpleAnimatedParticle {
             mothParticle.scale(0.7F);
             mothParticle.speedUpWhenYMotionIsBlocked = true;
             mothParticle.friction = 0.93F;
-            mothParticle.lifetime = (int) (mothParticle.lifetime * 1.5);
+            mothParticle.lifetime = (int)(6.0F / (random.nextFloat() * 0.9F + 0.1F));
             return mothParticle;
         }
     }

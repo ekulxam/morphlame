@@ -1,7 +1,6 @@
 package com.cybercat5555.morphlame.mixin;
 
 import com.cybercat5555.morphlame.common.entity.DevilmothEntity;
-import com.cybercat5555.morphlame.common.init.MorphlameItems;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.world.entity.Entity;

@@ -8,6 +8,8 @@
     "PlayerSensorMixin"
   ],
   "client": [
+    "client.HudMixin",
+    "client.SimpleAnimatedParticleMixin"
   ],
   "injectors": {
     "defaultRequire": 1
